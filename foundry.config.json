@@ -1,0 +1,12 @@
+{
+  "foundryUrl": "https://tanisha.usw-22.palantirfoundry.com",
+  "site": {
+    "application": "ri.third-party-applications.main.application.118e7186-5d46-47b2-96ff-7fd32237f3f0",
+    "directory": "./dist",
+    "autoVersion": {
+      "type": "git-describe",
+      "tagPrefix": ""
+    },
+    "uploadOnly": false
+  }
+}

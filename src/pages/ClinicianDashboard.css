@@ -1,0 +1,1404 @@
+/* ==========================================================================
+ * SPRx Clinician Dashboard — Sarah Chen / UHealth visual theme.
+ * Mint gradient canvas, green gradient header, white cards and green actions.
+ * Existing layout, selectors and all component behavior are preserved.
+ *
+ * Every rule is scoped under the root `.cd-shell.cd-light` (or a descendant of it), so the
+ * page never leaks into the Executive Dashboard or the launcher. The root uses the compound
+ * selector `.cd-shell.cd-light` (specificity 0,2,0) and Blueprint overrides use the same
+ * prefix, so they out-rank equal-specificity global rules in src/index.css (which loads after
+ * page CSS), e.g. `.bp6-button.bp6-intent-primary`.
+ * The counseling / program popups render in a portal outside this root; they are themed in
+ * src/components/CounselingWorkspace.css under `.cd-light-dialog`.
+ * ========================================================================== */
+
+.cd-shell.cd-light {
+  --cd-ink: #1c2b26;
+  --cd-body: #3b4a44;
+  --cd-muted: #5f7068;
+  --cd-line: #e3ece8;
+  --cd-row-line: #eef8f3;
+  --cd-surface: #ffffff;
+  --cd-canvas: #eef8f3;
+  --cd-head: #f3f8f6;
+  --cd-teal: #0f7b5f;
+  --cd-teal-strong: #0f7b5f;
+  --cd-teal-dark: #0b4d3b;
+  --cd-teal-soft: #dcf3e9;
+  --cd-focus: #0f7b5f;
+  --cd-shadow: 0 6px 24px rgba(15, 123, 95, 0.08);
+
+  display: block;
+  min-height: 100vh;
+  color-scheme: light;
+  color: var(--cd-ink);
+  background-color: var(--cd-canvas);
+  background-image:
+    radial-gradient(circle at 0% 100%, rgba(21, 147, 111, 0.22) 0, transparent 28%),
+    radial-gradient(circle at 100% 0%, rgba(21, 147, 111, 0.2) 0, transparent 26%),
+    radial-gradient(circle at 92% 70%, rgba(21, 147, 111, 0.1) 0, transparent 18%),
+    linear-gradient(160deg, #eef8f3 0%, #f7fbf9 45%, #e8f5ef 100%);
+  font-family:
+    "Source Sans Pro", system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-size: 0.9375rem;
+}
+
+.cd-shell.cd-light h1,
+.cd-shell.cd-light h2,
+.cd-shell.cd-light h3,
+.cd-shell.cd-light p {
+  margin: 0;
+}
+
+/* Visible teal focus ring for every interactive element on the page. */
+.cd-shell.cd-light a:focus-visible,
+.cd-shell.cd-light button:focus-visible,
+.cd-shell.cd-light [tabindex]:focus-visible {
+  outline: 2px solid var(--cd-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Main area ---------- */
+
+.cd-light .cd-main {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+  min-width: 0;
+  width: 100%;
+  max-width: 1680px;
+  margin: 0 auto;
+  padding: 28px clamp(16px, 3vw, 32px) 56px;
+}
+
+.cd-light .cd-hero {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  overflow: hidden;
+  color: #ffffff;
+  background: linear-gradient(120deg, #0e6a50 0%, #17a07a 100%);
+  border: 0;
+  border-radius: 0;
+  box-shadow: 0 8px 22px rgba(11, 77, 59, 0.22);
+}
+
+/* Brand and existing clinician greeting share the same header without changing workflows. */
+.cd-light .cd-hero__brand-heading { display: flex; align-items: center; gap: 20px; min-width: 0; }
+@media (max-width: 600px) {
+  .cd-light .cd-hero__brand-heading { flex-wrap: wrap; gap: 10px; }
+}
+/* Sarah's translucent circles and glass chips, using the existing header markup. */
+.cd-light .cd-hero::before,
+.cd-light .cd-hero::after {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  content: "";
+  pointer-events: none;
+}
+
+.cd-light .cd-hero::before {
+  top: -90px;
+  right: 14%;
+  width: 220px;
+  height: 220px;
+}
+
+.cd-light .cd-hero::after {
+  right: -50px;
+  bottom: -110px;
+  width: 200px;
+  height: 200px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.cd-light .cd-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.cd-light .cd-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.8125rem;
+}
+
+.cd-light .cd-breadcrumb [aria-current="page"] {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.cd-light .cd-hero h1 {
+  color: #ffffff;
+  font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.cd-light .cd-hero__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Existing navigation; visual treatment follows Sarah's glass header chips. */
+.cd-shell.cd-light .cd-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 4px 12px;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.cd-shell.cd-light .cd-back .bp6-icon {
+  color: inherit;
+}
+
+.cd-shell.cd-light .cd-back:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.28);
+  text-decoration: none;
+}
+
+.cd-light .cd-hero__date {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 650;
+}
+
+.cd-light .cd-hero__date .bp6-icon {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.cd-light .cd-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+@media (min-width: 1200px) {
+  .cd-light .cd-content {
+    grid-template-columns: minmax(0, 1fr) minmax(480px, 560px);
+  }
+}
+
+/* Left column: Appointments card with the Work Items card below it. */
+.cd-light .cd-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* ---------- Cards ---------- */
+
+.cd-light .cd-card,
+.cd-light .cd-panel {
+  min-width: 0;
+  color: var(--cd-ink);
+  background: var(--cd-surface);
+  border: 1px solid var(--cd-line);
+  border-radius: 14px;
+  box-shadow: var(--cd-shadow);
+}
+
+.cd-light .cd-card {
+  overflow: hidden;
+}
+
+.cd-light .cd-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 18px 20px 14px;
+}
+
+.cd-light .cd-card__header h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--cd-teal-dark);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.cd-light .cd-card__heading-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  color: #ffffff;
+  background: #0f7b5f;
+  border-radius: 8px;
+}
+
+.cd-light .cd-muted {
+  color: var(--cd-muted);
+  font-size: 0.8125rem;
+}
+
+.cd-light .cd-small {
+  font-size: 0.8125rem;
+}
+
+/* ---------- Tables (Appointments + Work Items) ---------- */
+
+.cd-table-wrap {
+  overflow-x: auto;
+}
+
+.cd-light .cd-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.9375rem;
+}
+
+.cd-light .cd-table th {
+  position: sticky;
+  top: 0;
+  padding: 12px 16px;
+  color: var(--cd-ink);
+  background: var(--cd-head);
+  border-top: 1px solid var(--cd-row-line);
+  border-bottom: 1px solid var(--cd-row-line);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  letter-spacing: 0;
+  line-height: 1.3;
+  text-align: left;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.cd-light .cd-table td {
+  padding: 14px 16px;
+  color: var(--cd-ink);
+  border-bottom: 1px solid var(--cd-row-line);
+  font-size: 0.9375rem;
+  vertical-align: middle;
+}
+
+.cd-light .cd-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.cd-light .cd-table td strong,
+.cd-light .cd-table td .cd-muted {
+  display: block;
+}
+
+.cd-light .cd-table td strong {
+  color: var(--cd-ink);
+  font-weight: 600;
+}
+
+.cd-light .cd-table tbody tr {
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+
+.cd-light .cd-table tbody tr:hover {
+  background: #f0faf5;
+}
+
+.cd-light .cd-table tbody tr.is-selected {
+  background: #dcf3e9;
+}
+
+.cd-light .cd-table tbody tr.is-selected td:first-child {
+  box-shadow: inset 3px 0 0 #0f7b5f;
+}
+
+.cd-shell.cd-light .cd-table tbody tr:focus-visible {
+  outline: 2px solid var(--cd-focus);
+  outline-offset: -2px;
+}
+
+/* Read-only tables (Work Items): same look, rows are not selectable. */
+.cd-light .cd-table--static tbody tr {
+  cursor: default;
+}
+
+.cd-light .cd-table--static tbody tr:hover {
+  background: transparent;
+}
+
+/* Opportunity value for 30 days supply: bold, tabular. */
+.cd-light .cd-table td.cd-value {
+  color: var(--cd-ink);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+/* ---------- Appointments table: fits its card, no horizontal scrollbar ---------- */
+
+.cd-table-wrap.cd-table-wrap--fit {
+  overflow-x: visible;
+}
+
+.cd-table.cd-table--appointments {
+  table-layout: fixed;
+  width: 100%;
+}
+
+/* Column widths (sum 100%): sized so "APPOINTMENT" fits on one line at 12px. */
+.cd-table--appointments .cd-col--date {
+  width: 14%;
+}
+
+.cd-table--appointments .cd-col--patient {
+  width: 19%;
+}
+
+.cd-table--appointments .cd-col--department {
+  width: 12%;
+}
+
+.cd-table--appointments .cd-col--provider {
+  width: 12%;
+}
+
+.cd-table--appointments .cd-col--type {
+  width: 15%;
+}
+
+.cd-table--appointments .cd-col--value {
+  width: 15%;
+}
+
+.cd-table--appointments .cd-col--status {
+  width: 13%;
+}
+
+/*
+ * Header cells never break inside a word: multi-word labels are split onto controlled lines
+ * with .cd-th__line spans, and every header is bottom-aligned so labels share one baseline.
+ */
+.cd-light .cd-table.cd-table--appointments th {
+  overflow: hidden;
+  padding: 12px 12px;
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  overflow-wrap: normal;
+  word-break: normal;
+  vertical-align: bottom;
+  white-space: normal;
+}
+
+.cd-light .cd-table.cd-table--appointments td {
+  padding: 12px 12px;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+/* Two-line header: "Opportunity Value" / "for 30 Days Supply". */
+.cd-table--appointments th.cd-th--value {
+  text-align: right;
+}
+
+/* One controlled header line; may only wrap between words, never inside one. */
+.cd-table--appointments .cd-th__line {
+  display: block;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.cd-light .cd-table.cd-table--appointments th.cd-th--value {
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+.cd-light .cd-table.cd-table--appointments td.cd-value {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.cd-table--appointments .cd-patient {
+  gap: 8px;
+  min-width: 0;
+}
+
+.cd-table--appointments .cd-patient > div {
+  min-width: 0;
+}
+
+/* Status pills stay on one line but never push the column wider. */
+.cd-light .cd-table--appointments .cd-status {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+/* Appointment type chips show their full text, wrapping onto (up to) two centred lines. */
+.cd-light .cd-table--appointments .cd-chip {
+  max-width: 100%;
+  border-radius: 12px;
+  line-height: 1.3;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: normal;
+  vertical-align: middle;
+}
+
+/* ---------- Patient cell + avatars ---------- */
+
+.cd-light .cd-patient {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cd-light .cd-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  color: #0b4d3b;
+  background: #dcf3e9;
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+.cd-light .cd-avatar--md {
+  width: 34px;
+  height: 34px;
+  font-size: 0.8125rem;
+}
+
+.cd-light .cd-avatar--lg {
+  width: 56px;
+  height: 56px;
+  font-size: 1.125rem;
+}
+
+.cd-light .cd-avatar--teal {
+  color: #0b4d3b;
+  background: #dcf3e9;
+}
+
+.cd-light .cd-avatar--indigo {
+  color: #1f5fa8;
+  background: #e1edfb;
+}
+
+.cd-light .cd-avatar--amber {
+  color: #8a5a00;
+  background: #fdf0d3;
+}
+
+.cd-light .cd-avatar--rose {
+  color: #a3263b;
+  background: #fbe2e6;
+}
+
+.cd-light .cd-avatar--sky {
+  color: #1f5fa8;
+  background: #e1edfb;
+}
+
+/* ---------- Pills ---------- */
+
+.cd-light .cd-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+/* Appointment type + patient meta chips: slate pill. */
+.cd-light .cd-chip {
+  display: inline-block;
+  padding: 3px 10px;
+  color: #3b4a44;
+  background: #eceff0;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.cd-light .cd-status {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.cd-light .cd-status--open {
+  color: #0b6e4f;
+  background: #d9f3e7;
+}
+
+.cd-light .cd-status--converted {
+  color: #0b6e4f;
+  background: #d9f3e7;
+}
+
+.cd-light .cd-status--declined {
+  color: #a3263b;
+  background: #fbe2e6;
+}
+
+.cd-light .cd-status--neutral {
+  color: #3b4a44;
+  background: #eceff0;
+}
+
+/* ---------- Empty / loading / error states ---------- */
+
+.cd-light .cd-state {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 56px 16px;
+  color: var(--cd-muted);
+}
+
+.cd-light .cd-state p {
+  color: var(--cd-muted);
+  font-size: 0.9375rem;
+}
+
+.cd-shell.cd-light .bp6-spinner .bp6-spinner-track {
+  stroke: #e3ece8;
+}
+
+.cd-shell.cd-light .bp6-spinner .bp6-spinner-head {
+  stroke: var(--cd-teal-strong);
+}
+
+.cd-shell.cd-light .bp6-non-ideal-state {
+  padding: 32px 16px;
+}
+
+.cd-shell.cd-light .bp6-non-ideal-state .bp6-heading {
+  color: var(--cd-ink);
+  font-size: 1.0625rem;
+}
+
+.cd-shell.cd-light .bp6-non-ideal-state .bp6-non-ideal-state-visual .bp6-icon {
+  color: #9aa8a2;
+}
+
+.cd-shell.cd-light .bp6-non-ideal-state .bp6-non-ideal-state-visual .cd-empty-icon .bp6-icon {
+  color: #0b4d3b;
+}
+
+.cd-shell.cd-light .bp6-non-ideal-state > div,
+.cd-shell.cd-light .bp6-non-ideal-state .bp6-non-ideal-state-text {
+  color: var(--cd-muted);
+  font-size: 0.9375rem;
+}
+
+/* Callouts (summary / score messages, errors) — light tinted boxes. */
+.cd-shell.cd-light .bp6-callout {
+  border: 1px solid var(--cd-line);
+  border-radius: 12px;
+  color: var(--cd-body);
+  background: #f3f8f6;
+  font-size: 0.9375rem;
+}
+
+.cd-shell.cd-light .bp6-callout.bp6-intent-primary {
+  border-color: #b9dccd;
+  color: #0b4d3b;
+  background: #dcf3e9;
+}
+
+.cd-shell.cd-light .bp6-callout.bp6-intent-success {
+  border-color: #c9e8da;
+  color: #0b6e4f;
+  background: #d9f3e7;
+}
+
+.cd-shell.cd-light .bp6-callout.bp6-intent-warning {
+  border-color: #f0dca9;
+  color: #8a5a00;
+  background: #fdf0d3;
+}
+
+.cd-shell.cd-light .bp6-callout.bp6-intent-danger {
+  border-color: #eab0ba;
+  color: #a3263b;
+  background: #fbe2e6;
+}
+
+.cd-shell.cd-light .bp6-callout.bp6-intent-primary > .bp6-icon {
+  color: #0b4d3b;
+}
+
+.cd-shell.cd-light .bp6-callout.bp6-intent-success > .bp6-icon {
+  color: #0b6e4f;
+}
+
+.cd-shell.cd-light .bp6-callout.bp6-intent-warning > .bp6-icon {
+  color: #8a5a00;
+}
+
+.cd-shell.cd-light .bp6-callout.bp6-intent-danger > .bp6-icon {
+  color: #a3263b;
+}
+
+/* Default (no-intent) buttons, e.g. Retry in an error state. */
+.cd-shell.cd-light .bp6-non-ideal-state .bp6-button:not([class*="bp6-intent-"]) {
+  min-height: 38px;
+  padding: 8px 16px;
+  color: var(--cd-body);
+  background: #ffffff;
+  border: 1px solid #b9dccd;
+  border-radius: 10px;
+  box-shadow: none;
+  font-weight: 600;
+}
+
+.cd-shell.cd-light .bp6-non-ideal-state .bp6-button:not([class*="bp6-intent-"]):hover {
+  background: #f3f8f6;
+}
+
+/* ---------- Patient detail panel ---------- */
+
+.cd-light .cd-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+}
+
+/* Let the page scroll, rather than trapping details in a nested scroll area. */
+.cd-light .cd-panel {
+  overflow-wrap: anywhere;
+}
+
+.cd-light .cd-panel > *,
+.cd-light .cd-pcard__body > * {
+  min-width: 0;
+}
+
+.cd-light .cd-panel--empty {
+  justify-content: center;
+  min-height: 320px;
+}
+
+/* "Select an appointment" empty state: clipboard icon in a soft teal circle. */
+.cd-light .cd-empty-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  color: #0b4d3b;
+  background: #dcf3e9;
+  border-radius: 50%;
+  line-height: 1;
+}
+
+.cd-light .cd-panel__header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 4px;
+}
+
+.cd-light .cd-panel__who {
+  min-width: 0;
+}
+
+.cd-light .cd-panel__who h2 {
+  margin-top: 2px;
+  color: var(--cd-ink);
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.cd-light .cd-eyebrow {
+  color: var(--cd-teal-dark);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Sub-cards: Opportunity Details, Programs, Profile Summary, Likelihood Score, Rationale. */
+.cd-light .cd-pcard {
+  color: var(--cd-ink);
+  background: #ffffff;
+  border: 1px solid var(--cd-line);
+  border-radius: 14px;
+  box-shadow: var(--cd-shadow);
+}
+
+.cd-light .cd-pcard__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--cd-row-line);
+}
+
+.cd-light .cd-pcard__header h3 {
+  flex: 1;
+  color: var(--cd-teal-dark);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.cd-light .cd-pcard__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  color: #0b4d3b;
+  background: #dcf3e9;
+  border-radius: 9px;
+}
+
+.cd-light .cd-pcard--teal .cd-pcard__icon {
+  color: #0b4d3b;
+  background: #dcf3e9;
+}
+
+.cd-light .cd-pcard--amber .cd-pcard__icon {
+  color: #8a5a00;
+  background: #fdf0d3;
+}
+
+.cd-light .cd-pcard--emerald .cd-pcard__icon {
+  color: #0b6e4f;
+  background: #d9f3e7;
+}
+
+.cd-light .cd-pcard--indigo .cd-pcard__icon {
+  color: #1f5fa8;
+  background: #e1edfb;
+}
+
+.cd-light .cd-pcard--rose .cd-pcard__icon {
+  color: #a3263b;
+  background: #fbe2e6;
+}
+
+/* Keep long action labels on their own row instead of widening the card. */
+.cd-light .cd-pcard__action {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+.cd-light .cd-panel .bp6-button {
+  max-width: 100%;
+  white-space: normal;
+}
+
+.cd-light .cd-panel .bp6-button-text {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.cd-light .cd-btnrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.cd-light .cd-pcard__body {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+}
+
+.cd-light .cd-pcard__body [aria-live] > p {
+  color: var(--cd-muted);
+  font-size: 0.9375rem;
+}
+
+/* Opportunity Details: clean definition list. */
+.cd-light .cd-rows {
+  display: grid;
+  margin: 0;
+}
+
+.cd-light .cd-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) minmax(0, 1.2fr);
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--cd-row-line);
+  font-size: 0.9375rem;
+}
+
+.cd-light .cd-row:first-child {
+  padding-top: 0;
+}
+
+.cd-light .cd-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.cd-light .cd-row dt {
+  color: var(--cd-muted);
+}
+
+.cd-light .cd-row dd {
+  margin: 0;
+  color: var(--cd-ink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Likelihood Score: donut ring on the left, barrier and drug on the right. */
+.cd-light .cd-score {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 20px;
+}
+
+.cd-light .cd-donut {
+  --donut-color: #b9dccd;
+
+  position: relative;
+  flex: none;
+  width: 132px;
+  height: 132px;
+}
+
+.cd-light .cd-donut--high {
+  --donut-color: #15936f;
+}
+
+.cd-light .cd-donut--medium {
+  --donut-color: #e2721b;
+}
+
+.cd-light .cd-donut--low {
+  --donut-color: #b42d43;
+}
+
+.cd-light .cd-donut svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.cd-light .cd-donut circle {
+  fill: none;
+  stroke-width: 11;
+}
+
+.cd-light .cd-donut__track {
+  stroke: #dcf3e9;
+}
+
+.cd-light .cd-donut__arc {
+  stroke: var(--donut-color);
+  stroke-linecap: round;
+}
+
+.cd-light .cd-donut__label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.15;
+}
+
+.cd-light .cd-donut__label strong {
+  color: var(--cd-ink);
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.cd-light .cd-donut__label span {
+  color: var(--donut-color);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.cd-light .cd-donut--none .cd-donut__label span {
+  color: var(--cd-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.cd-light .cd-score__facts {
+  display: grid;
+  flex: 1 1 180px;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+}
+
+.cd-light .cd-score__facts dt {
+  margin-bottom: 4px;
+  color: var(--cd-muted);
+  font-size: 0.8125rem;
+  font-weight: 650;
+}
+
+.cd-light .cd-score__facts dd {
+  margin: 0;
+  padding: 8px 12px;
+  color: var(--cd-ink);
+  background: var(--cd-head);
+  border-radius: 12px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+/* Profile summary / rationale text. */
+.cd-light .cd-prose,
+.cd-light .cd-bullets li {
+  color: var(--cd-body);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.cd-light .cd-bullets {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cd-light .cd-bullets li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.cd-light .cd-bullets li::before {
+  content: "";
+  position: absolute;
+  top: 0.62em;
+  left: 4px;
+  width: 6px;
+  height: 6px;
+  background: var(--cd-teal);
+  border-radius: 50%;
+}
+
+.cd-light .cd-empty {
+  padding: 10px 12px;
+  color: var(--cd-muted);
+  background: #f3f8f6;
+  border: 1px dashed #b9dccd;
+  border-radius: 10px;
+  font-size: 0.875rem;
+}
+
+.cd-light .cd-programs {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cd-light .cd-programs li {
+  padding: 10px 12px;
+  background: #f3f8f6;
+  border: 1px solid var(--cd-line);
+  border-radius: 10px;
+}
+
+.cd-light .cd-programs__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--cd-ink);
+  font-size: 0.9375rem;
+}
+
+.cd-light .cd-program-facts {
+  display: grid;
+  gap: 2px;
+  margin: 6px 0 0;
+}
+
+.cd-light .cd-program-facts dt {
+  color: var(--cd-muted);
+  font-size: 0.8125rem;
+  font-weight: 650;
+}
+
+.cd-light .cd-program-facts dd {
+  margin: 0 0 6px;
+  color: var(--cd-body);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.cd-light .cd-program-facts dd:last-child {
+  margin-bottom: 0;
+}
+
+.cd-light .cd-programs p {
+  margin-top: 4px;
+}
+
+.cd-light .cd-callout {
+  font-size: 0.9375rem;
+}
+
+.cd-light .cd-step-hint {
+  flex-basis: 100%;
+  text-align: right;
+}
+
+.cd-light .cd-panel__footer .cd-step-hint {
+  text-align: left;
+}
+
+/* ---------- Buttons ---------- */
+
+/* Generate / Calculate: secondary teal outline. */
+.cd-shell.cd-light .cd-btnrow .bp6-button.bp6-outlined {
+  min-height: 36px;
+  padding: 7px 14px;
+  color: #0b4d3b;
+  background: #ffffff;
+  border: 1px solid #b9dccd;
+  border-radius: 8px;
+  box-shadow: none;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.cd-shell.cd-light .cd-btnrow .bp6-button.bp6-outlined .bp6-icon {
+  color: inherit;
+}
+
+.cd-shell.cd-light .cd-btnrow .bp6-button.bp6-outlined .bp6-spinner-head {
+  stroke: currentColor;
+}
+
+.cd-shell.cd-light .cd-btnrow .bp6-button.bp6-outlined:hover:not(:disabled):not(.bp6-disabled) {
+  color: #0b4d3b;
+  background: #dcf3e9;
+  border-color: #0f7b5f;
+}
+
+/* Start / Retry Counseling: full-width teal primary. */
+.cd-light .cd-panel__footer {
+  position: sticky;
+  bottom: -20px;
+  z-index: 2;
+  display: grid;
+  gap: 8px;
+  margin: 0 -20px -20px;
+  padding: 14px 20px 20px;
+  background: linear-gradient(to top, #ffffff 75%, rgba(255, 255, 255, 0));
+  border-radius: 0 0 14px 14px;
+}
+
+.cd-shell.cd-light .cd-panel__footer .bp6-button.bp6-intent-primary {
+  width: 100%;
+  min-height: 48px;
+  color: #ffffff;
+  background: #0f7b5f;
+  border: 1px solid #0f7b5f;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.08);
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: normal;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease;
+}
+
+.cd-shell.cd-light .cd-panel__footer .bp6-button.bp6-intent-primary .bp6-icon {
+  color: #ffffff;
+}
+
+.cd-shell.cd-light .cd-panel__footer .bp6-button.bp6-intent-primary .bp6-spinner-head {
+  stroke: #ffffff;
+}
+
+.cd-shell.cd-light
+  .cd-panel__footer
+  .bp6-button.bp6-intent-primary:hover:not(:disabled):not(.bp6-disabled) {
+  background: #0b4d3b;
+  border-color: #0b4d3b;
+}
+
+/* Disabled (gated) buttons: grey, with the step hint shown underneath. */
+.cd-shell.cd-light .cd-btnrow .bp6-button.bp6-outlined:disabled,
+.cd-shell.cd-light .cd-btnrow .bp6-button.bp6-outlined.bp6-disabled,
+.cd-shell.cd-light .cd-panel__footer .bp6-button.bp6-intent-primary:disabled,
+.cd-shell.cd-light .cd-panel__footer .bp6-button.bp6-intent-primary.bp6-disabled {
+  color: #5f7068;
+  background: #eceff0;
+  border-color: #e3ece8;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.cd-shell.cd-light .cd-btnrow .bp6-button.bp6-outlined:disabled .bp6-icon,
+.cd-shell.cd-light .cd-panel__footer .bp6-button.bp6-intent-primary:disabled .bp6-icon {
+  color: #5f7068;
+}
+
+/* ---------- Responsive ---------- */
+
+/* <= 900px: appointments stack as labelled cards. */
+@media (max-width: 900px) {
+  .cd-light .cd-main {
+    padding-top: 20px;
+  }
+
+  .cd-table.cd-table--appointments,
+  .cd-table--appointments tbody,
+  .cd-table--appointments tr,
+  .cd-table--appointments td {
+    display: block;
+    width: 100%;
+  }
+
+  .cd-table--appointments colgroup,
+  .cd-table--appointments thead {
+    display: none;
+  }
+
+  .cd-table--appointments tbody tr {
+    padding: 8px 0;
+    border-bottom: 1px solid #eef8f3;
+  }
+
+  .cd-light .cd-table.cd-table--appointments td {
+    display: grid;
+    grid-template-columns: minmax(110px, 38%) 1fr;
+    gap: 10px;
+    padding: 6px 14px;
+    border-bottom: 0;
+    text-align: left;
+  }
+
+  .cd-light .cd-table.cd-table--appointments td.cd-value {
+    text-align: left;
+    white-space: normal;
+  }
+
+  .cd-table--appointments td::before {
+    content: attr(data-label);
+    color: #5f7068;
+    font-size: 0.75rem;
+    font-weight: 650;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .cd-light .cd-table--appointments tbody tr.is-selected td:first-child {
+    box-shadow: none;
+  }
+
+  .cd-light .cd-table--appointments tbody tr.is-selected {
+    box-shadow: inset 3px 0 0 #0f7b5f;
+  }
+}
+
+@media (max-width: 720px) {
+  .cd-light .cd-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .cd-light .cd-panel__who h2 {
+    font-size: 1.25rem;
+  }
+}
+
+/* ---------- Header: signed-in clinician ---------- */
+
+.cd-light .cd-identity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 14px 3px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.cd-light .cd-identity__avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  color: #0b4d3b;
+  background: #ffffff;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.cd-light .cd-identity strong {
+  color: #ffffff;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+/*
+ * One-screen layout (desktop): the page is exactly the window tall and never scrolls. The header sits
+ * on top; below it Appointments and Work Items are stacked one under the other on the left and are
+ * scaled to fit (see useFitStack), while the patient panel on the right is the only scrolling area.
+ */
+@media (min-width: 1200px) {
+  .cd-shell.cd-light {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .cd-light .cd-main {
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 12px;
+    max-width: none;
+    height: 100%;
+    margin: 0;
+    padding: 12px 22px 14px;
+  }
+
+  .cd-light .cd-content {
+    grid-template-rows: minmax(0, 1fr);
+    align-items: stretch;
+    min-height: 0;
+    gap: 14px;
+  }
+
+  .cd-light .cd-stack-fit {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .cd-light .cd-stack-fit > .cd-stack {
+    position: absolute;
+    top: 0;
+    left: 0;
+    gap: 12px;
+    transform-origin: 0 0;
+  }
+
+  /* No scrollbars on the stacked tables; they are scaled to fit instead. */
+  .cd-light .cd-stack .cd-table-wrap {
+    overflow: visible;
+  }
+
+  /*
+   * The stack is sized to the column height (see useFitStack). Both cards grow to share any spare
+   * height, and their tables stretch with them so rows spread out instead of leaving blank space.
+   */
+  .cd-light .cd-stack > .cd-card {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .cd-light .cd-stack > .cd-card > .cd-card__header {
+    flex: none;
+  }
+
+  .cd-light .cd-stack .cd-table-wrap {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+  }
+
+  .cd-light .cd-stack .cd-table {
+    flex: 1 1 auto;
+    height: 100%;
+  }
+
+  /* Only body rows grow; the header row keeps its natural height. */
+  .cd-light .cd-stack .cd-table thead tr {
+    height: 1px;
+  }
+
+  /* The patient panel is the only scrolling area on the page. */
+  .cd-light .cd-content > .cd-panel {
+    min-height: 0;
+    overflow-y: auto;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .cd-light .cd-table tbody tr,
+  .cd-shell.cd-light .cd-btnrow .bp6-button.bp6-outlined,
+  .cd-shell.cd-light .cd-panel__footer .bp6-button.bp6-intent-primary {
+    transition: none;
+  }
+}
+
+/* Header controls contrast against the same green gradient as Sarah's top bar. */
+.cd-shell.cd-light .cd-hero a:focus-visible {
+  outline-color: #ffffff;
+}
+
+/* Blueprint icon props can contain inline colors: the wrapper defines the visual theme. */
+.cd-shell.cd-light .cd-card__heading-icon .bp6-icon {
+  color: inherit;
+}

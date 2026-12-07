@@ -1,0 +1,66 @@
+.exec-clinic .exec-detail-kpi {
+  position: relative;
+  cursor: help;
+}
+
+.exec-clinic .exec-detail-kpi:hover,
+.exec-clinic .exec-detail-kpi:focus-visible {
+  z-index: 40;
+}
+
+.exec-clinic .exec-detail-kpi:focus-visible {
+  outline: 2px solid #0f7b5f;
+  outline-offset: 3px;
+}
+
+.exec-clinic .exec-detail-kpi .exec-detail-kpi__tip {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  left: 0;
+  z-index: 50;
+  display: block;
+  width: min(320px, calc(100vw - 48px));
+  max-width: none;
+  padding: 12px 14px;
+  margin: 0 auto;
+  overflow-wrap: anywhere;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #ffffff;
+  text-align: left;
+  white-space: normal;
+  pointer-events: none;
+  visibility: hidden;
+  background: #0b4d3b;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(7, 40, 30, 0.25);
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 120ms,
+    transform 120ms,
+    visibility 120ms;
+}
+
+.exec-clinic .exec-detail-kpi--end .exec-detail-kpi__tip {
+  right: 0;
+  left: auto;
+  margin: 0;
+}
+
+.exec-clinic .exec-detail-kpi:hover .exec-detail-kpi__tip,
+.exec-clinic .exec-detail-kpi:focus-visible .exec-detail-kpi__tip {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exec-clinic .exec-detail-kpi .exec-detail-kpi__tip {
+    transition: none;
+  }
+}

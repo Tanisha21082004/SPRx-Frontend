@@ -1,0 +1,614 @@
+.cq-dialog.bp6-dialog {
+  width: min(850px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 40px);
+  margin: 20px auto;
+  padding: 0;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.cq-dialog > .bp6-dialog-header {
+  min-height: 56px;
+  padding: 14px 18px;
+  box-shadow: none;
+  border-bottom: 1px solid #e0e6ed;
+}
+.cq-dialog > .bp6-dialog-header .bp6-heading {
+  color: #18324a;
+  font-size: 15px;
+  font-weight: 600;
+}
+.cq-content {
+  max-height: calc(100dvh - 100px);
+  overflow-y: auto;
+}
+.cq-field {
+  margin: 0;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e5eaf0;
+}
+.cq-field h2,
+.cq-response label {
+  display: block;
+  margin: 0 0 11px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #243f59;
+}
+.cq-field p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #3a526b;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.cq-field .cq-error {
+  color: #a83c38;
+}
+.cq-response textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 86px;
+  max-height: 250px;
+  resize: vertical;
+  padding: 10px 12px;
+  border: 1px solid #cdd7e2;
+  border-radius: 5px;
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #263f57;
+}
+.cq-response textarea:focus {
+  outline: 2px solid #6599df;
+  outline-offset: 1px;
+}
+.cq-response textarea:disabled {
+  background: #f5f7fa;
+}
+.cq-response small {
+  display: block;
+  margin-top: 7px;
+  font-size: 10px;
+  color: #718092;
+}
+.cq-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 24px;
+}
+.cq-footer > .bp6-button {
+  min-width: 95px;
+}
+.cq-discard {
+  width: 100%;
+}
+.cq-discard p {
+  margin: 0 0 12px;
+  font-size: 12px;
+  color: #6b4b2a;
+}
+.cq-discard .bp6-button + .bp6-button {
+  margin-left: 8px;
+}
+.cq-footer .cq-note {
+  margin-right: auto;
+  align-self: center;
+  font-size: 11px;
+  color: #718092;
+}
+.cq-programs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cq-programs li + li {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #eef2f6;
+}
+.cq-programs h3 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #18324a;
+}
+.cq-programs dl {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 4px 12px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #3a526b;
+}
+.cq-programs dt {
+  font-weight: 600;
+  color: #243f59;
+}
+.cq-programs dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.cq-work-item {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 4px 12px;
+  margin: 0;
+}
+.cq-work-item dt {
+  font-weight: 600;
+}
+.cq-work-item dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 540px) {
+  .cq-dialog.bp6-dialog {
+    width: calc(100vw - 16px);
+    max-height: calc(100dvh - 20px);
+    margin: 10px auto;
+  }
+  .cq-content {
+    max-height: calc(100dvh - 80px);
+  }
+  .cq-field {
+    padding: 17px;
+  }
+  .cq-footer {
+    padding: 15px 17px;
+  }
+}
+
+/* ==========================================================================
+ * Sarah Chen / UHealth popup theme for every Clinician dialog and all of its states:
+ * counseling, recommendations, discard confirmation, opt-out confirmation, results and errors.
+ * Existing dialog/portal classes are retained so no component or workflow code changes.
+ * Portals live outside the dashboard root and therefore define their own theme tokens.
+ * ========================================================================== */
+
+.cq-dialog.cd-light-dialog.bp6-dialog {
+  --cdl-ink: #1c2b26;
+  --cdl-body: #3b4a44;
+  --cdl-muted: #5f7068;
+  --cdl-line: #dcebe4;
+  --cdl-teal: #0f7b5f;
+  --cdl-teal-dark: #0b4d3b;
+  --cdl-teal-soft: #dcf3e9;
+  --cdl-teal-ring: rgba(15, 123, 95, 0.25);
+
+  border: 0;
+  border-radius: 24px;
+  color-scheme: light;
+  color: var(--cdl-ink);
+  background-color: #ffffff;
+  background-image: none;
+  font-family:
+    "Source Sans Pro", system-ui, Avenir, Helvetica, Arial, sans-serif;
+  box-shadow:
+    0 28px 70px rgba(7, 40, 30, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.5);
+}
+
+/* Same frosted green backdrop as Sarah's popups. */
+.cd-light-portal .bp6-overlay-backdrop {
+  background-color: rgba(7, 40, 30, 0.45);
+  backdrop-filter: blur(5px);
+}
+
+/* Sarah's green gradient header, decorative circles and glass close button. */
+.cq-dialog.cd-light-dialog > .bp6-dialog-header {
+  position: relative;
+  min-height: 72px;
+  padding: 20px 24px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 24px 24px 0 0;
+  color: #ffffff;
+  background: linear-gradient(120deg, #0e6a50 0%, #17a07a 100%);
+  box-shadow: none;
+}
+
+.cq-dialog.cd-light-dialog > .bp6-dialog-header::before,
+.cq-dialog.cd-light-dialog > .bp6-dialog-header::after {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  content: "";
+  pointer-events: none;
+}
+
+.cq-dialog.cd-light-dialog > .bp6-dialog-header::before {
+  top: -56px;
+  right: -28px;
+  width: 160px;
+  height: 160px;
+}
+
+.cq-dialog.cd-light-dialog > .bp6-dialog-header::after {
+  right: 96px;
+  bottom: -64px;
+  width: 112px;
+  height: 112px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.cq-dialog.cd-light-dialog > .bp6-dialog-header > * {
+  position: relative;
+  z-index: 1;
+}
+
+.cq-dialog.cd-light-dialog > .bp6-dialog-header .bp6-heading {
+  color: #ffffff;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.cq-dialog.cd-light-dialog > .bp6-dialog-header .bp6-dialog-close-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  min-width: 34px;
+  height: 34px;
+  min-height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: none;
+}
+
+.cq-dialog.cd-light-dialog > .bp6-dialog-header .bp6-dialog-close-button .bp6-icon {
+  color: #ffffff;
+}
+
+.cq-dialog.cd-light-dialog > .bp6-dialog-header .bp6-dialog-close-button:hover {
+  background: rgba(255, 255, 255, 0.34);
+}
+
+.cq-dialog.cd-light-dialog > .bp6-dialog-header .bp6-dialog-close-button:focus-visible {
+  outline-color: #ffffff;
+}
+
+.cq-dialog.cd-light-dialog .cq-field {
+  border-bottom: 1px solid #eef8f3;
+}
+
+.cq-dialog.cd-light-dialog .cq-field h2,
+.cq-dialog.cd-light-dialog .cq-response label {
+  color: var(--cdl-teal-dark);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.cq-dialog.cd-light-dialog .cq-field p {
+  color: var(--cdl-body);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+/* The question itself is the most important text in the popup. */
+.cq-dialog.cd-light-dialog .cq-field:first-child > p {
+  color: var(--cdl-ink);
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+
+.cq-dialog.cd-light-dialog .cq-field .cq-error {
+  color: #a3263b;
+}
+
+/* Response textarea: light field with a teal focus ring. */
+.cq-dialog.cd-light-dialog .cq-response textarea {
+  border: 1px solid #b9dccd;
+  border-radius: 14px;
+  color: var(--cdl-ink);
+  background-color: #ffffff;
+  caret-color: var(--cdl-teal);
+  font-size: 0.9375rem;
+}
+
+.cq-dialog.cd-light-dialog .cq-response textarea::placeholder {
+  color: #5f7068;
+  opacity: 1;
+}
+
+.cq-dialog.cd-light-dialog .cq-response textarea:hover:not(:disabled) {
+  border-color: #87c7ad;
+}
+
+.cq-dialog.cd-light-dialog .cq-response textarea:focus,
+.cq-dialog.cd-light-dialog .cq-response textarea:focus-visible {
+  border-color: #0f7b5f;
+  outline: 2px solid #0f7b5f;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 4px var(--cdl-teal-ring);
+}
+
+.cq-dialog.cd-light-dialog .cq-response textarea:disabled {
+  color: var(--cdl-muted);
+  -webkit-text-fill-color: var(--cdl-muted);
+  background-color: #f3f8f6;
+  opacity: 1;
+}
+
+.cq-dialog.cd-light-dialog .cq-response small {
+  color: var(--cdl-muted);
+  font-size: 0.8125rem;
+}
+
+.cq-dialog.cd-light-dialog .cq-discard p {
+  color: #8a5a00;
+  font-size: 0.9375rem;
+}
+
+.cq-dialog.cd-light-dialog .cq-footer .cq-note {
+  color: var(--cdl-muted);
+  font-size: 0.8125rem;
+}
+
+/* Program list. */
+.cq-dialog.cd-light-dialog .cq-programs li {
+  padding: 12px 14px;
+  background: #f3f8f6;
+  border: 1px solid var(--cdl-line);
+  border-radius: 16px;
+}
+
+.cq-dialog.cd-light-dialog .cq-programs li + li {
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--cdl-line);
+}
+
+.cq-dialog.cd-light-dialog .cq-programs h3 {
+  color: var(--cdl-teal-dark);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.cq-dialog.cd-light-dialog .cq-programs dl {
+  color: var(--cdl-body);
+  font-size: 0.9375rem;
+}
+
+.cq-dialog.cd-light-dialog .cq-programs dt,
+.cq-dialog.cd-light-dialog .cq-work-item dt {
+  color: var(--cdl-muted);
+}
+
+/* Confirmation / error callouts. */
+.cq-dialog.cd-light-dialog .bp6-callout {
+  margin: 16px 24px 0;
+  border: 1px solid var(--cdl-line);
+  border-radius: 14px;
+  color: var(--cdl-body);
+  background: #f3f8f6;
+  font-size: 0.9375rem;
+}
+
+.cq-dialog.cd-light-dialog .bp6-callout p {
+  margin: 0 0 10px;
+  color: inherit;
+}
+
+.cq-dialog.cd-light-dialog .bp6-callout.bp6-intent-success {
+  border-color: #c9e8da;
+  color: #0b6e4f;
+  background: #d9f3e7;
+}
+
+.cq-dialog.cd-light-dialog .bp6-callout.bp6-intent-danger {
+  border-color: #eab0ba;
+  color: #a3263b;
+  background: #fbe2e6;
+}
+
+/* Buttons: Close / Retry / Submit / Opt-in / Opt-out / Cancel / Discard. */
+.cq-dialog.cd-light-dialog .bp6-button {
+  min-height: 46px;
+  padding: 8px 22px;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.cq-dialog.cd-light-dialog .bp6-button .bp6-icon {
+  color: inherit;
+}
+
+.cq-dialog.cd-light-dialog .bp6-button .bp6-spinner-head {
+  stroke: currentColor;
+}
+
+/* Neutral outline (Close, Keep editing, Retry). */
+.cq-dialog.cd-light-dialog .bp6-button.bp6-outlined,
+.cq-dialog.cd-light-dialog
+  .bp6-button:not(.bp6-outlined):not(.bp6-minimal):not([class*="bp6-intent-"]) {
+  border: 1px solid #b9dccd;
+  color: var(--cdl-teal-dark);
+  background: #ffffff;
+  box-shadow: none;
+}
+
+/* Submit / Opt-in: teal primary (solid). */
+.cq-dialog.cd-light-dialog .bp6-button.bp6-intent-success,
+.cq-dialog.cd-light-dialog .bp6-button.bp6-outlined.bp6-intent-success {
+  border: 1px solid #0f7b5f;
+  color: #ffffff;
+  background: #0f7b5f;
+  background-image: linear-gradient(135deg, #0f7b5f 0%, #17a07a 100%);
+  box-shadow: 0 1px 2px rgba(20, 60, 80, 0.12);
+}
+
+.cq-dialog.cd-light-dialog .bp6-button.bp6-intent-success:hover:not(:disabled):not(.bp6-disabled) {
+  border-color: #0b4d3b;
+  background: #0b4d3b;
+  background-image: linear-gradient(135deg, #0b4d3b 0%, #0f7b5f 100%);
+}
+
+/* Opt-out: rose outline. */
+.cq-dialog.cd-light-dialog .bp6-button.bp6-outlined.bp6-intent-danger {
+  border: 1px solid #eab0ba;
+  color: #a3263b;
+  background: #ffffff;
+}
+
+.cq-dialog.cd-light-dialog
+  .bp6-button.bp6-outlined.bp6-intent-danger:hover:not(:disabled):not(.bp6-disabled) {
+  border-color: #a3263b;
+  background: #fbe2e6;
+}
+
+/* Confirm opt-out / Discard and close: solid rose. */
+.cq-dialog.cd-light-dialog .bp6-button.bp6-intent-danger:not(.bp6-outlined) {
+  border: 1px solid #b42d43;
+  color: #ffffff;
+  background: #b42d43;
+  background-image: linear-gradient(135deg, #b42d43 0%, #dc4f66 100%);
+  box-shadow: none;
+}
+
+.cq-dialog.cd-light-dialog
+  .bp6-button.bp6-intent-danger:not(.bp6-outlined):hover:not(:disabled):not(.bp6-disabled) {
+  background: #a3263b;
+}
+
+.cq-dialog.cd-light-dialog .bp6-button.bp6-minimal {
+  color: var(--cdl-body);
+  background: transparent;
+}
+
+.cq-dialog.cd-light-dialog .bp6-button.bp6-minimal:hover:not(:disabled):not(.bp6-disabled),
+.cq-dialog.cd-light-dialog
+  .bp6-button.bp6-outlined:not([class*="bp6-intent-"]):hover:not(:disabled):not(.bp6-disabled) {
+  background: #dcf3e9;
+}
+
+.cq-dialog.cd-light-dialog .bp6-button:disabled,
+.cq-dialog.cd-light-dialog .bp6-button.bp6-disabled,
+.cq-dialog.cd-light-dialog .bp6-button.bp6-outlined[class*="bp6-intent-"]:disabled,
+.cq-dialog.cd-light-dialog .bp6-button.bp6-outlined[class*="bp6-intent-"].bp6-disabled,
+.cq-dialog.cd-light-dialog .bp6-button[class*="bp6-intent-"]:not(.bp6-outlined):disabled,
+.cq-dialog.cd-light-dialog .bp6-button[class*="bp6-intent-"]:not(.bp6-outlined).bp6-disabled {
+  border-color: #e3ece8;
+  color: #5f7068;
+  background: #eceff0;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.cq-dialog.cd-light-dialog .bp6-button:disabled .bp6-icon,
+.cq-dialog.cd-light-dialog .bp6-button.bp6-disabled .bp6-icon {
+  color: #5f7068;
+}
+
+.cq-dialog.cd-light-dialog .bp6-button:focus-visible,
+.cq-dialog.cd-light-dialog button:focus-visible {
+  outline: 2px solid #0f7b5f;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cq-dialog.cd-light-dialog .bp6-button {
+    transition: none;
+  }
+
+  .cd-light-portal .bp6-overlay-content,
+  .cd-light-portal .bp6-overlay-backdrop {
+    transition: none !important;
+  }
+}
+
+.cq-dialog.cd-light-dialog .cq-content {
+  /* Reserve space for the gradient header so the last action stays reachable. */
+  max-height: calc(100dvh - 112px);
+  background: #ffffff;
+}
+
+.cq-dialog.cd-light-dialog .cq-field {
+  margin: 14px 24px;
+  padding: 16px 18px;
+  border: 1px solid var(--cdl-line);
+  border-radius: 14px;
+  background: #f4fbf8;
+}
+
+.cq-dialog.cd-light-dialog .cq-field:first-child {
+  border-color: #d3ece0;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #eaf8f1 0%, #ffffff 70%);
+}
+
+.cq-dialog.cd-light-dialog .cq-programs li {
+  background: #f4fbf8;
+  border-radius: 14px;
+}
+
+.cq-dialog.cd-light-dialog .cq-footer {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 24px 22px;
+  border-top: 1px solid var(--cdl-line);
+  background: linear-gradient(#ffffff, #f4fbf8);
+}
+
+.cq-dialog.cd-light-dialog .cq-discard {
+  padding: 16px;
+  border: 1px solid #f0dca9;
+  border-radius: 14px;
+  background: #fff9ec;
+}
+
+.cq-dialog.cd-light-dialog .cq-programs dl,
+.cq-dialog.cd-light-dialog .cq-work-item {
+  grid-template-columns: minmax(70px, 90px) minmax(0, 1fr);
+}
+
+.cq-dialog.cd-light-dialog .bp6-button.bp6-intent-success:hover:not(:disabled):not(.bp6-disabled) {
+  box-shadow: 0 8px 18px rgba(15, 123, 95, 0.35);
+}
+
+.cq-dialog.cd-light-dialog .bp6-callout.bp6-intent-warning {
+  border-color: #f0dca9;
+  color: #8a5a00;
+  background: #fdf0d3;
+}
+
+@media (max-width: 540px) {
+  .cq-dialog.cd-light-dialog .cq-content {
+    max-height: calc(100dvh - 92px);
+  }
+
+  .cq-dialog.cd-light-dialog .cq-field {
+    margin: 12px;
+    padding: 14px;
+  }
+
+  .cq-dialog.cd-light-dialog > .bp6-dialog-header {
+    padding: 16px;
+  }
+
+  .cq-dialog.cd-light-dialog .cq-footer {
+    padding: 14px;
+  }
+
+  .cq-dialog.cd-light-dialog .cq-programs dl,
+  .cq-dialog.cd-light-dialog .cq-work-item {
+    grid-template-columns: 1fr;
+  }
+}

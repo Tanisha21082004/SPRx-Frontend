@@ -1,0 +1,205 @@
+/* Executive-style header; clinical panels, popups and fit behavior remain unchanged. */
+.cd-shell.cd-light:has(> .cd-header) {
+  display: flex;
+  flex-direction: column;
+}
+.cd-shell.cd-light .cd-header {
+  flex: none;
+  min-width: 0;
+}
+.cd-shell.cd-light .cd-main {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+  grid-template-rows: minmax(0, 1fr);
+  padding-top: 0;
+}
+.cd-shell.cd-light .cd-topbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 54px;
+  padding: 6px 18px;
+  overflow: hidden;
+  color: #ffffff;
+  background: linear-gradient(120deg, #0e6a50 0%, #17a07a 100%);
+  box-shadow: 0 8px 22px rgba(11, 77, 59, 0.22);
+}
+.cd-shell.cd-light .cd-topbar::before,
+.cd-shell.cd-light .cd-topbar::after {
+  position: absolute;
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+.cd-shell.cd-light .cd-topbar::before {
+  top: -90px;
+  right: 14%;
+  width: 220px;
+  height: 220px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.cd-shell.cd-light .cd-topbar::after {
+  right: -50px;
+  bottom: -110px;
+  width: 200px;
+  height: 200px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.cd-shell.cd-light .cd-topbar > * {
+  position: relative;
+  z-index: 1;
+}
+.cd-shell.cd-light .cd-topbar__tools {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.cd-shell.cd-light .cd-topbar__date,
+.cd-shell.cd-light .cd-topbar__identity {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.cd-shell.cd-light .cd-topbar__date {
+  padding: 5px 12px;
+}
+.cd-shell.cd-light .cd-topbar__identity {
+  padding: 3px 12px 3px 7px;
+}
+.cd-shell.cd-light .cd-topbar__identity strong {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+.cd-shell.cd-light .cd-topbar__avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fff;
+  color: #0b4d3b;
+  font-size: 11px;
+  font-weight: 700;
+}
+.cd-shell.cd-light .cd-greeting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 22px 12px;
+}
+.cd-shell.cd-light .cd-greeting__copy {
+  min-width: 0;
+}
+.cd-shell.cd-light .cd-greeting h1 {
+  margin: 0 0 3px;
+  color: #1c2b26;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: normal;
+}
+.cd-shell.cd-light .cd-greeting p {
+  margin: 0;
+  color: #5f7068;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.cd-shell.cd-light .cd-greeting__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.cd-shell.cd-light .cd-greeting__back,
+.cd-shell.cd-light .cd-greeting__actions .bp6-button.bp6-outlined {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 6px 14px;
+  color: #00694f;
+  background: #fff;
+  border: 1px solid #008765;
+  border-radius: 9px;
+  box-shadow: none;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.cd-shell.cd-light .cd-greeting__back:hover,
+.cd-shell.cd-light
+  .cd-greeting__actions
+  .bp6-button.bp6-outlined:hover:not(:disabled):not(.bp6-disabled) {
+  color: #00694f;
+  background: #e6f6ef;
+  border-color: #008765;
+}
+.cd-shell.cd-light .cd-greeting__actions .bp6-button .bp6-icon {
+  color: inherit;
+}
+.cd-shell.cd-light .cd-greeting__actions .bp6-spinner-head {
+  stroke: currentColor;
+}
+.cd-shell.cd-light .cd-greeting__actions .bp6-button.bp6-outlined:disabled,
+.cd-shell.cd-light .cd-greeting__actions .bp6-button.bp6-outlined.bp6-disabled {
+  color: #5f7068;
+  background: #f4fbf8;
+  border-color: #dcebe4;
+  cursor: not-allowed;
+}
+.cd-shell.cd-light .cd-greeting__back:focus-visible,
+.cd-shell.cd-light .cd-greeting__actions .bp6-button:focus-visible {
+  outline: 2px solid #0f7b5f;
+  outline-offset: 3px;
+}
+@media (max-width: 1100px) {
+  .cd-shell.cd-light .cd-greeting {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 600px) {
+  .cd-shell.cd-light .cd-topbar {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 12px;
+  }
+  .cd-shell.cd-light .cd-topbar__tools {
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .cd-shell.cd-light .cd-topbar__date,
+  .cd-shell.cd-light .cd-topbar__identity,
+  .cd-shell.cd-light .cd-topbar__identity strong {
+    font-size: 11px;
+  }
+  .cd-shell.cd-light .cd-greeting {
+    padding: 12px 16px;
+  }
+  .cd-shell.cd-light .cd-greeting h1 {
+    font-size: 21px;
+  }
+  .cd-shell.cd-light .cd-greeting__actions {
+    gap: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cd-shell.cd-light .cd-greeting__back {
+    transition: none;
+  }
+}

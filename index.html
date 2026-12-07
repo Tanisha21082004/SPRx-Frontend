@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/palantir.svg" />
+    <meta
+      name="description"
+      content="Role-protected 340B revenue recovery, compliance, operations, and payer review command center."
+    />
+    <meta name="theme-color" content="#0F172A" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Approved design assets: request at HTML parse time, before React and authentication. -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/src/assets/session-background.webp"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/src/assets/workspace-background.webp"
+      fetchpriority="low"
+    />
+    <meta name="osdk-clientId" content="%VITE_FOUNDRY_CLIENT_ID%" />
+    <meta name="osdk-redirectUrl" content="%VITE_FOUNDRY_REDIRECT_URL%" />
+    <meta name="osdk-foundryUrl" content="%VITE_FOUNDRY_API_URL%" />
+    <title>340B Revenue Recovery Command Center</title>
+  </head>
+  <body>
+    <div id="root-container">
+      <div id="root"></div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,145 @@
+/* Executive theme for Clinician: colors, curves, borders and shadows only.
+ * Preserve all existing dimensions, padding, font sizes, grid/fit behavior and workflows.
+ * Imported after ClinicianDashboard.css and scoped to Clinician.
+ */
+.cd-shell.cd-light {
+  --cd-ex-mint: #e4f6ec;
+  --cd-ex-mint-edge: #d4ece0;
+  --cd-ex-blue: #e8f0ff;
+  --cd-ex-amber: #ffefe0;
+  --cd-ex-rose: #fdebef;
+}
+.cd-shell.cd-light .cd-card,
+.cd-shell.cd-light .cd-panel,
+.cd-shell.cd-light .cd-pcard {
+  color: #1c2b26;
+  background: #ffffff;
+  border-color: #e3ece8;
+  border-radius: 14px;
+  box-shadow: 0 6px 24px rgba(15, 123, 95, 0.08);
+}
+.cd-shell.cd-light .cd-card__header h2,
+.cd-shell.cd-light .cd-pcard__header h3 {
+  color: #1c2b26;
+}
+.cd-shell.cd-light .cd-card__heading-icon,
+.cd-shell.cd-light .cd-pcard__icon {
+  color: #ffffff;
+  background: #0f7b5f;
+  border-radius: 8px;
+  box-shadow: none;
+}
+.cd-shell.cd-light .cd-pcard__icon .bp6-icon,
+.cd-shell.cd-light .cd-card__heading-icon .bp6-icon {
+  color: inherit;
+}
+
+/* Executive pastel washes on the existing detail cards, not new KPIs. */
+.cd-shell.cd-light .cd-pcard__header {
+  border-bottom-color: #e3ece8;
+  border-radius: 13px 13px 0 0;
+  background: linear-gradient(135deg, #ffffff 40%, var(--cd-ex-mint) 100%);
+}
+.cd-shell.cd-light .cd-pcard--indigo .cd-pcard__header {
+  background: linear-gradient(135deg, #ffffff 40%, var(--cd-ex-blue) 100%);
+}
+.cd-shell.cd-light .cd-pcard--amber .cd-pcard__header {
+  background: linear-gradient(135deg, #ffffff 40%, var(--cd-ex-amber) 100%);
+}
+.cd-shell.cd-light .cd-pcard--rose .cd-pcard__header {
+  background: linear-gradient(135deg, #ffffff 40%, var(--cd-ex-rose) 100%);
+}
+.cd-shell.cd-light .cd-programs li {
+  border-color: var(--cd-ex-mint-edge);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ffffff 40%, var(--cd-ex-mint) 100%);
+}
+
+/* Inset frame adds no width/height to the existing tables. */
+.cd-shell.cd-light .cd-table-wrap {
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px #dcebe4;
+}
+.cd-shell.cd-light .cd-table th {
+  color: #1c2b26;
+  background: #f3f8f6;
+  border-bottom-color: #e3ece8;
+}
+.cd-shell.cd-light .cd-table th:first-child {
+  border-top-left-radius: 11px;
+}
+.cd-shell.cd-light .cd-table th:last-child {
+  border-top-right-radius: 11px;
+}
+.cd-shell.cd-light .cd-table td {
+  border-bottom-color: #e3ece8;
+}
+.cd-shell.cd-light .cd-table tbody tr:hover {
+  background: #f0faf5;
+}
+.cd-shell.cd-light .cd-table tbody tr.is-selected {
+  background: #dcf3e9;
+}
+.cd-shell.cd-light .cd-table tbody tr.is-selected td:first-child {
+  box-shadow: inset 3px 0 0 #0f7b5f;
+}
+.cd-shell.cd-light .cd-table--static tbody tr:hover {
+  background: transparent;
+}
+
+/* Same 9px curves and green outline as Executive hero actions, original control sizes. */
+.cd-shell.cd-light .cd-back,
+.cd-shell.cd-light .cd-btnrow .bp6-button.bp6-outlined,
+.cd-shell.cd-light .bp6-non-ideal-state .bp6-button:not([class*="bp6-intent-"]) {
+  color: #00694f;
+  border-color: #008765;
+  border-radius: 9px;
+  background: #ffffff;
+  box-shadow: none;
+}
+.cd-shell.cd-light .cd-back:hover,
+.cd-shell.cd-light .cd-btnrow .bp6-button.bp6-outlined:hover:not(:disabled):not(.bp6-disabled),
+.cd-shell.cd-light
+  .bp6-non-ideal-state
+  .bp6-button:not([class*="bp6-intent-"]):hover:not(:disabled) {
+  color: #00694f;
+  background: #e6f6ef;
+  border-color: #008765;
+}
+.cd-shell.cd-light .cd-panel__footer .bp6-button.bp6-intent-primary {
+  border-radius: 9px;
+  color: #ffffff;
+  background: #0f7b5f;
+  border-color: #0f7b5f;
+  box-shadow: none;
+}
+.cd-shell.cd-light
+  .cd-panel__footer
+  .bp6-button.bp6-intent-primary:hover:not(:disabled):not(.bp6-disabled) {
+  background: #0b4d3b;
+  border-color: #0b4d3b;
+}
+.cd-shell.cd-light .cd-btnrow .bp6-button.bp6-outlined:disabled,
+.cd-shell.cd-light .cd-btnrow .bp6-button.bp6-outlined.bp6-disabled,
+.cd-shell.cd-light .cd-panel__footer .bp6-button.bp6-intent-primary:disabled,
+.cd-shell.cd-light .cd-panel__footer .bp6-button.bp6-intent-primary.bp6-disabled {
+  border-color: #dcebe4;
+  color: #5f7068;
+  background: #f4fbf8;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.cd-shell.cd-light .cd-btnrow .bp6-button .bp6-icon {
+  color: inherit;
+}
+.cd-shell.cd-light .cd-btnrow .bp6-button .bp6-spinner-head {
+  stroke: currentColor;
+}
+@media (max-width: 900px) {
+  .cd-shell.cd-light .cd-table--appointments tbody tr.is-selected td:first-child {
+    box-shadow: none;
+  }
+  .cd-shell.cd-light .cd-table--appointments tbody tr.is-selected {
+    box-shadow: inset 3px 0 0 #0f7b5f;
+  }
+}

@@ -1,0 +1,1411 @@
+/*
+ * SPRx Executive Dashboard — Sarah Chen / UHealth visual theme.
+ *
+ * Matches the green Sarah Chen reference and the Clinician dashboard: mint gradient canvas,
+ * green gradient header, white rounded cards, soft green shadows and colored tone washes.
+ * Existing layout, selectors and all functionality are retained.
+ *
+ * Nothing ever scrolls — not the page and not any box. `.exec-viewport` is exactly the browser
+ * window; the dashboard inside it is laid out at the window width (never narrower than 1366px)
+ * and, when its content is taller than the window, scaled down uniformly until it fits (see
+ * useFitToViewport in SprxExecutiveDashboard.tsx). Because the layout width can differ from the
+ * window width, width-dependent rules use container queries on the dashboard, not media queries.
+ * All rules are scoped to this page (`.exec-viewport`, `.exec-clinic` or `exec-` classes).
+ */
+
+.exec-viewport {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #eef8f3;
+}
+
+html:has(.exec-viewport),
+body:has(.exec-viewport) {
+  overflow: hidden;
+  background: #eef8f3;
+}
+
+.exec-shell.exec-clinic {
+  --ex-ink: #1c2b26;
+  --ex-body: #3b4a44;
+  --ex-muted: #5f7068;
+  --ex-line: #e3ece8;
+  --ex-line-soft: #eef8f3;
+  --ex-accent: #0f7b5f;
+  --ex-accent-strong: #0b4d3b;
+  --ex-accent-soft: #dcf3e9;
+  --ex-canvas: #eef8f3;
+  --ex-card-shadow: 0 6px 24px rgba(15, 123, 95, 0.08);
+  --ex-radius: 14px;
+
+  container: exec / inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 0;
+  color: var(--ex-ink);
+  background-color: var(--ex-canvas);
+  background-image:
+    radial-gradient(circle at 0% 100%, rgba(21, 147, 111, 0.22) 0, transparent 28%),
+    radial-gradient(circle at 100% 0%, rgba(21, 147, 111, 0.2) 0, transparent 26%),
+    radial-gradient(circle at 92% 70%, rgba(21, 147, 111, 0.1) 0, transparent 18%),
+    linear-gradient(160deg, #eef8f3 0%, #f7fbf9 45%, #e8f5ef 100%);
+  font-family:
+    "Source Sans Pro", system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
+.exec-clinic *,
+.exec-clinic *::before,
+.exec-clinic *::after {
+  box-sizing: border-box;
+}
+
+.exec-clinic h1,
+.exec-clinic h2,
+.exec-clinic h3,
+.exec-clinic p,
+.exec-clinic dl,
+.exec-clinic dd {
+  margin: 0;
+}
+
+.exec-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.exec-clinic button:focus-visible,
+.exec-clinic a:focus-visible,
+.exec-clinic select:focus-visible,
+.exec-clinic summary:focus-visible,
+.exec-clinic .bp6-button:focus-visible {
+  outline: 2px solid var(--ex-accent);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+ * Page + header card
+ * ========================================================================== */
+
+.exec-page {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.exec-topbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+  padding: 10px 18px;
+  overflow: hidden;
+  color: #ffffff;
+  background: linear-gradient(120deg, #0e6a50 0%, #17a07a 100%);
+  border: 0;
+  border-radius: 0;
+  box-shadow: 0 8px 22px rgba(11, 77, 59, 0.22);
+}
+
+.exec-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.exec-brand-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  border-radius: 12px;
+}
+
+.exec-brand-copy strong {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.exec-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.exec-clinic .exec-tools .bp6-button.bp6-outlined {
+  min-height: 30px;
+  padding: 4px 12px;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+.exec-clinic .exec-tools .bp6-button.bp6-outlined .bp6-icon {
+  color: inherit;
+}
+
+.exec-clinic .exec-tools .bp6-button.bp6-outlined:hover:not(:disabled):not(.bp6-disabled) {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.exec-clinic .exec-tools .bp6-button.bp6-outlined:disabled,
+.exec-clinic .exec-tools .bp6-button.bp6-outlined.bp6-disabled {
+  color: #5f7068;
+  background: #f4fbf8;
+}
+
+.exec-identity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 14px 3px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.exec-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #0b4d3b;
+  background: #ffffff;
+  border-radius: 50%;
+}
+
+.exec-identity strong {
+  color: #ffffff;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+.exec-clinic .exec-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 4px 12px;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  color: #ffffff;
+  text-decoration: none;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 999px;
+}
+
+.exec-clinic .exec-back .bp6-icon {
+  color: inherit;
+}
+
+.exec-clinic .exec-back:hover {
+  color: #ffffff;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.exec-today {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  color: #ffffff;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 999px;
+}
+
+.exec-today .bp6-icon {
+  color: inherit;
+}
+
+/* ==========================================================================
+ * Main grid
+ * ========================================================================== */
+
+.exec-main {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: auto;
+  gap: 12px;
+  padding: 14px 18px 12px;
+}
+
+.exec-clinic .exec-error.bp6-callout {
+  padding: 10px 14px;
+  font-size: 0.8125rem;
+  border-radius: 16px;
+}
+
+.exec-clinic .exec-error.bp6-callout p {
+  display: inline;
+  margin-right: 6px;
+}
+
+/* ---------- Tags ---------- */
+
+.exec-clinic .exec-main .bp6-tag {
+  min-height: 22px;
+  padding: 2px 10px;
+  font-size: 0.75rem;
+  font-weight: 650;
+  line-height: 1.35;
+  border-radius: 999px;
+}
+
+.exec-clinic .exec-main .bp6-tag.bp6-minimal {
+  color: #4d5a55;
+  background: #eceff0;
+}
+
+.exec-clinic .exec-main .bp6-tag.bp6-minimal.bp6-intent-success {
+  color: #ffffff;
+  background: #15936f;
+}
+
+/* ==========================================================================
+ * KPI cards (pastel tiles)
+ * ========================================================================== */
+
+.exec-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 12px;
+}
+
+.exec-metric {
+  --tone: #2f80d1;
+  --tint: #e5f0fc;
+  --tint-edge: #d6e6f8;
+
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  /* Lisa-style compact card density; the ring sets a shared 68px visual slot. */
+  gap: 4px;
+  min-width: 0;
+  padding: 8px 10px;
+  background: linear-gradient(135deg, #ffffff 40%, var(--tint) 100%);
+  border: 1px solid var(--tint-edge);
+  border-radius: 16px;
+  box-shadow: var(--ex-card-shadow);
+}
+
+.exec-metric {
+  position: relative;
+  cursor: help;
+}
+
+.exec-metric:hover,
+.exec-metric:focus-visible {
+  z-index: 20;
+}
+
+.exec-metric:focus-visible {
+  outline: 2px solid var(--ex-accent);
+  outline-offset: 3px;
+}
+
+.exec-metric-tooltip {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 14px;
+  left: 14px;
+  z-index: 20;
+  padding: 10px 12px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #ffffff;
+  pointer-events: none;
+  visibility: hidden;
+  background: #0b4d3b;
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(7, 40, 30, 0.3);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity 140ms ease,
+    transform 140ms ease,
+    visibility 140ms;
+}
+
+.exec-metric-tooltip::before {
+  position: absolute;
+  top: -6px;
+  left: 28px;
+  width: 12px;
+  height: 12px;
+  content: "";
+  background: #0b4d3b;
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+
+.exec-metric:hover .exec-metric-tooltip,
+.exec-metric:focus-visible .exec-metric-tooltip {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.exec-metric--teal {
+  --tone: #15936f;
+  --tint: #e4f6ec;
+  --tint-edge: #d4ece0;
+}
+
+.exec-metric--red {
+  --tone: #d6455b;
+  --tint: #fdebef;
+  --tint-edge: #f6d8df;
+}
+
+.exec-metric--amber {
+  --tone: #e2721b;
+  --tint: #ffefe0;
+  --tint-edge: #f7ddc7;
+}
+
+.exec-metric-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 16%, #ffffff);
+  border-radius: 50%;
+  box-shadow: none;
+}
+
+.exec-metric-body {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 68px;
+}
+
+.exec-metric-header h2 {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ex-ink);
+}
+
+.exec-metric-body strong {
+  display: block;
+  margin-top: 0;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--ex-ink);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================================================
+ * Cards and tables (no internal scrolling)
+ * ========================================================================== */
+
+.exec-row-two,
+.exec-bottom-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.exec-bottom-grid {
+  grid-template-areas: "programs performance counseling";
+}
+
+.exec-bottom-grid > :nth-child(1) {
+  grid-area: programs;
+}
+
+.exec-bottom-grid > :nth-child(2) {
+  grid-area: performance;
+}
+
+.exec-bottom-grid > :nth-child(3) {
+  grid-area: counseling;
+}
+
+.exec-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  scroll-margin-top: 16px;
+  background: #ffffff;
+  border: 1px solid var(--ex-line);
+  border-radius: var(--ex-radius);
+  box-shadow: var(--ex-card-shadow);
+}
+
+.exec-panel-heading {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 12px 16px 8px;
+}
+
+.exec-panel-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ex-ink);
+}
+
+.exec-panel-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  color: #ffffff;
+  background: #0f7b5f;
+  border-radius: 8px;
+}
+
+.exec-subtle {
+  font-size: 0.75rem;
+  color: var(--ex-muted);
+}
+
+/* The wrapper never scrolls; it simply grows so the table fills the card. */
+.exec-table-scroll {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  margin: 0 14px 14px;
+  border: 1px solid #dcebe4;
+  border-radius: 12px;
+  overflow: visible;
+}
+
+.exec-table {
+  width: 100%;
+  height: auto;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+  color: var(--ex-ink);
+}
+
+.exec-table thead tr {
+  height: 1px;
+}
+
+.exec-table th {
+  padding: 8px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ex-ink);
+  vertical-align: middle;
+  background: #f3f8f6;
+  border-top: 0;
+  border-bottom: 1px solid var(--ex-line);
+}
+
+.exec-table th button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.exec-table th button:hover {
+  color: var(--ex-accent-strong);
+}
+
+/* Sorting works by clicking any header; only the active column shows its arrow. */
+.exec-table th[aria-sort="none"] button .bp6-icon {
+  display: none;
+}
+
+.exec-table th button .bp6-icon {
+  flex: none;
+  color: var(--ex-accent);
+}
+
+.exec-table td {
+  padding: 8px 10px;
+  line-height: 1.35;
+  vertical-align: middle;
+  border-bottom: 1px solid #e3ece8;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.exec-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.exec-table tbody tr:hover {
+  background: #f0faf5;
+}
+
+.exec-table tbody tr.exec-selected {
+  background: #dcf3e9;
+}
+
+.exec-table tbody tr.exec-selected td:first-child {
+  box-shadow: inset 3px 0 var(--ex-accent);
+}
+
+.exec-table-message {
+  padding: 24px 12px !important;
+  text-align: center;
+  color: var(--ex-muted);
+}
+
+.exec-dept-cell,
+.exec-program {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.exec-dept-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  color: var(--ex-accent);
+  background: var(--ex-accent-soft);
+  border-radius: 50%;
+}
+
+.exec-department {
+  padding: 0;
+  font: inherit;
+  font-weight: 500;
+  color: var(--ex-ink);
+  text-align: left;
+  background: none;
+  border: 0;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.exec-department:hover {
+  color: var(--ex-accent-strong);
+  text-decoration: underline;
+}
+
+.exec-rate {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.exec-rate > span:first-child {
+  min-width: 48px;
+}
+
+.exec-rate-track {
+  display: block;
+  width: 56px;
+  height: 6px;
+  overflow: hidden;
+  background: #d2efe1;
+  border-radius: 999px;
+}
+
+.exec-rate-track > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #20c46f, var(--ex-accent));
+  border-radius: 999px;
+}
+
+.exec-programs-table strong {
+  display: block;
+  font-weight: 650;
+  color: var(--ex-ink);
+}
+
+.exec-programs-table small {
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--ex-muted);
+}
+
+/* ==========================================================================
+ * Department opportunity brief (teal feature card)
+ * ========================================================================== */
+
+.exec-focus {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px 16px 14px;
+  scroll-margin-top: 16px;
+  color: var(--ex-ink);
+  background: #ffffff;
+  border: 1px solid var(--ex-line);
+  border-radius: var(--ex-radius);
+  box-shadow: var(--ex-card-shadow);
+  text-shadow: none;
+}
+
+.exec-focus-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.exec-focus-top {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+}
+
+.exec-focus-title {
+  min-width: 0;
+}
+
+.exec-eyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ex-muted);
+}
+
+.exec-focus-top label {
+  display: block;
+  margin-left: auto;
+}
+
+.exec-focus-top select {
+  min-width: 140px;
+  max-width: 100%;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--ex-accent-strong);
+  background-color: #ffffff;
+  border: 1px solid #b9dccd;
+  border-radius: 10px;
+  color-scheme: light;
+}
+
+.exec-focus-top select:disabled {
+  opacity: 1;
+  color: var(--ex-muted);
+}
+
+.exec-focus-top select option {
+  color: var(--ex-ink);
+  background-color: #ffffff;
+}
+
+.exec-clinic .exec-focus select:focus-visible {
+  outline-color: var(--ex-accent);
+}
+
+.exec-focus-inner {
+  display: grid;
+  flex: 1 1 auto;
+  align-content: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: transparent;
+  border: 0;
+  border-radius: 16px;
+}
+
+.exec-focus-inner > p {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--ex-muted);
+}
+
+.exec-focus-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  color: #ffffff;
+  background: #0f7b5f;
+  border-radius: 8px;
+}
+
+.exec-focus h2 {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ex-ink);
+}
+
+.exec-focus-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.exec-focus-metrics > div + div {
+  padding-left: 12px;
+  border-left: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.exec-focus-metrics span {
+  display: block;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--ex-body);
+}
+
+.exec-focus-metrics strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ex-ink);
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================================================
+ * Patient counseling tiles
+ * ========================================================================== */
+
+.exec-counseling {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: auto;
+  align-content: stretch;
+  gap: 8px;
+  padding: 2px 12px 12px;
+}
+
+.exec-counseling > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-width: 0;
+  padding: 6px 8px;
+  text-align: center;
+  border: 1px solid transparent;
+  border-radius: 14px;
+}
+
+.exec-tile--blue {
+  background: #e5f0fc;
+  border-color: #d6e6f8 !important;
+}
+
+.exec-tile--sand {
+  background: #ffefe0;
+  border-color: #f7ddc7 !important;
+}
+
+.exec-tile--rose {
+  background: #fdebef;
+  border-color: #f6d8df !important;
+}
+
+.exec-tile--sage {
+  background: #e4f6ec;
+  border-color: #d4ece0 !important;
+}
+
+.exec-counseling dd {
+  font-size: clamp(1.25rem, 1.5vw, 1.625rem);
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ex-ink);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.exec-counseling dt,
+.exec-counseling small {
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: var(--ex-body);
+}
+
+.exec-counseling small {
+  display: block;
+  color: var(--ex-muted);
+}
+
+.exec-counseling > .exec-counseling-margin {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, #ffffff, #e4f6ec);
+  border-color: #d4ece0;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+.exec-counseling-margin dd {
+  font-size: clamp(1.375rem, 1.7vw, 1.875rem);
+  color: #0b4d3b;
+}
+
+.exec-counseling-margin dt {
+  color: var(--ex-body);
+}
+
+/* ==========================================================================
+ * One-screen layout (the layout is never narrower than 1366px; see header comment)
+ * ========================================================================== */
+
+.exec-page {
+  min-height: 0;
+}
+
+.exec-main {
+  /* Greeting, KPI and brief rows fit their contents; the bottom panels fill the rest. */
+  grid-template-rows: auto auto auto minmax(auto, 1fr);
+}
+
+.exec-main:has(> .exec-error) {
+  grid-template-rows: auto auto auto auto minmax(auto, 1fr);
+}
+
+/* The brief is a little narrower so the capture table gets more room. */
+.exec-row-two {
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+}
+
+.exec-bottom-grid {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.45fr) minmax(0, 1fr);
+}
+
+/* Layouts narrower than 1800px: keep table rows on one line. */
+@container exec (max-width: 1799px) {
+  .exec-program small {
+    display: none;
+  }
+
+  .exec-bottom-grid .exec-dept-icon {
+    display: none;
+  }
+
+  .exec-bottom-grid .exec-table th,
+  .exec-bottom-grid .exec-table td {
+    padding-right: 6px;
+    padding-left: 6px;
+  }
+
+  .exec-bottom-grid .exec-table td {
+    font-size: 0.8125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exec-metric-tooltip {
+    transition: none;
+  }
+}
+
+/* Narrowest layouts (1366–1499px): give Department Performance a little more room. */
+@container exec (max-width: 1499px) {
+  .exec-bottom-grid {
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.5fr) minmax(0, 0.95fr);
+  }
+
+  .exec-bottom-grid .exec-table th,
+  .exec-bottom-grid .exec-table td {
+    padding-right: 5px;
+    padding-left: 5px;
+  }
+}
+
+/*
+ * Department opportunity brief: the four figures sit in a 2 x 2 grid that fills the inner box, each
+ * one centred in its own cell, so labels never wrap unevenly and there is no empty band in the box.
+ */
+.exec-clinic .exec-focus-inner {
+  align-content: stretch;
+  grid-template-rows: minmax(0, 1fr);
+  padding: 4px 0 0;
+}
+
+.exec-clinic .exec-focus-metrics {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  height: 100%;
+}
+
+.exec-clinic .exec-focus-metrics > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ffffff, #e4f6ec);
+  border: 1px solid #d4ece0;
+}
+
+.exec-clinic .exec-focus-metrics > div:nth-child(even) {
+  border: 1px solid #d6e6f8;
+  background: linear-gradient(135deg, #ffffff, #e5f0fc);
+}
+
+.exec-clinic .exec-focus-metrics > div:nth-child(n + 3) {
+  border-color: #e6d9f9;
+  background: linear-gradient(135deg, #ffffff, #f3edfd);
+}
+
+/* Reference-sized table text; existing selectors and sorting behavior are preserved. */
+#exec-capture-panel .exec-table th {
+  padding: 8px 10px;
+  font-size: 0.8125rem;
+}
+
+#exec-capture-panel .exec-table td {
+  padding: 8px 10px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ex-ink);
+}
+
+#exec-capture-panel .exec-department {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+#exec-capture-panel .exec-dept-icon {
+  width: 26px;
+  height: 26px;
+}
+
+#exec-capture-panel .exec-rate-track {
+  width: 64px;
+  height: 7px;
+}
+
+/* Framed tables use natural-height rows like Sarah’s tables, with a white card below. */
+.exec-clinic .exec-bottom-grid .exec-table {
+  height: auto;
+}
+
+/* Department Performance (6 columns) is the widest card; the grid row keeps all three the same height. */
+.exec-clinic .exec-bottom-grid {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr) minmax(0, 0.9fr);
+}
+
+.exec-clinic .exec-bottom-grid .exec-table th,
+.exec-clinic .exec-bottom-grid .exec-table td {
+  padding-right: 10px;
+  padding-left: 10px;
+}
+
+.exec-clinic .exec-bottom-grid .exec-panel-heading h2 {
+  font-size: 16px;
+}
+
+/* Active Programs and Department Performance use the same type as Capture Rate by Department. */
+.exec-clinic .exec-bottom-grid .exec-table th {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  font-size: 0.8125rem;
+}
+
+.exec-clinic .exec-bottom-grid .exec-table td {
+  padding-top: 7px;
+  padding-bottom: 7px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--ex-ink);
+}
+
+.exec-clinic .exec-bottom-grid .exec-programs-table strong {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.exec-clinic .exec-bottom-grid .exec-programs-table small {
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.exec-clinic .exec-bottom-grid .bp6-tag {
+  font-size: 0.875rem;
+}
+
+.exec-clinic .exec-bottom-grid .exec-dept-icon {
+  width: 24px;
+  height: 24px;
+}
+
+#exec-performance-panel .exec-table td {
+  font-weight: 400;
+  color: var(--ex-ink);
+}
+
+#exec-performance-panel .exec-department {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.exec-clinic .exec-bottom-grid .exec-counseling {
+  gap: 6px;
+  padding: 2px 10px 10px;
+}
+
+.exec-clinic .exec-bottom-grid .exec-counseling > div {
+  padding: 4px 6px;
+  border-radius: 12px;
+}
+
+.exec-clinic .exec-bottom-grid .exec-counseling dd {
+  font-size: 24px;
+}
+
+.exec-clinic .exec-bottom-grid .exec-counseling .exec-counseling-margin dd {
+  font-size: 26px;
+}
+
+.exec-clinic .exec-bottom-grid .exec-counseling dt,
+.exec-clinic .exec-bottom-grid .exec-counseling small {
+  font-size: 0.8125rem;
+}
+
+/* Sarah's decorative header circles are purely visual and never intercept controls. */
+.exec-topbar::before,
+.exec-topbar::after {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  content: "";
+  pointer-events: none;
+}
+
+.exec-topbar::before {
+  top: -90px;
+  right: 14%;
+  width: 220px;
+  height: 220px;
+}
+
+.exec-topbar::after {
+  right: -50px;
+  bottom: -110px;
+  width: 200px;
+  height: 200px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.exec-topbar > * {
+  position: relative;
+  z-index: 1;
+}
+
+.exec-clinic .exec-topbar a:focus-visible,
+.exec-clinic .exec-topbar .bp6-button:focus-visible {
+  outline-color: #ffffff;
+}
+
+.exec-clinic .exec-tools .bp6-spinner-head {
+  stroke: currentColor;
+}
+
+.exec-clinic .exec-error.bp6-callout.bp6-intent-danger {
+  color: #a3263b;
+  background: #fbe2e6;
+  border: 1px solid #eab0ba;
+  border-radius: 14px;
+}
+
+.exec-clinic .exec-error.bp6-callout.bp6-intent-danger > .bp6-icon,
+.exec-clinic .exec-error.bp6-callout.bp6-intent-danger .bp6-heading {
+  color: inherit;
+}
+
+/* Reference-style KPI structure: small icon/title header, centered figures and current-data visuals. */
+.exec-metric-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.exec-metric-figures {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  text-align: center;
+}
+
+.exec-metric--green {
+  --tone: #00a86b;
+  --tint: #e4f6ec;
+  --tint-edge: #d4ece0;
+}
+
+.exec-metric--green .exec-metric-icon {
+  color: #ffffff;
+  background: linear-gradient(135deg, #22c577, #12a05e);
+  box-shadow: 0 0 0 4px #d8f5e6;
+}
+
+.exec-kpi-ring {
+  position: relative;
+  flex: none;
+  width: 68px;
+  height: 68px;
+}
+
+.exec-kpi-ring svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.exec-kpi-ring circle {
+  fill: none;
+  stroke-width: 7;
+}
+
+.exec-kpi-ring__track {
+  stroke: #d2efe1;
+}
+
+.exec-kpi-ring__arc {
+  transform: rotate(-90deg);
+  transform-origin: 32px 32px;
+  stroke-linecap: round;
+}
+
+.exec-kpi-ring > span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #1c2b26;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.exec-kpi-margin {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 150px;
+  max-width: 100%;
+}
+
+.exec-kpi-progress {
+  display: block;
+  width: 100%;
+  height: 9px;
+  overflow: hidden;
+  background: #d6e6f8;
+  border-radius: 999px;
+}
+
+.exec-kpi-progress > span {
+  display: block;
+  height: 100%;
+  background: #4f73d9;
+  border-radius: inherit;
+}
+
+.exec-metric:has(.exec-kpi-breakdown) .exec-metric-body {
+  /* Reserve space for the lower-right chart at every supported layout width. */
+  padding-right: 138px;
+}
+
+.exec-kpi-breakdown {
+  position: absolute;
+  bottom: 6px;
+  right: 12px;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  width: 120px;
+}
+
+.exec-kpi-bars {
+  display: block;
+  width: 120px;
+  height: 52px;
+  fill: var(--tone);
+  fill-opacity: 0.65;
+}
+
+.exec-kpi-bars__baseline {
+  fill: none;
+  stroke: var(--tone);
+  stroke-opacity: 0.25;
+  stroke-width: 1;
+}
+
+.exec-kpi-caption {
+  color: var(--ex-muted);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+/* Frame corners stay rounded without clipping the existing no-scroll table layout. */
+.exec-table thead th:first-child {
+  border-top-left-radius: 12px;
+}
+
+.exec-table thead th:last-child {
+  border-top-right-radius: 12px;
+}
+
+.exec-table tbody tr:last-child td:first-child {
+  border-bottom-left-radius: 12px;
+}
+
+.exec-table tbody tr:last-child td:last-child {
+  border-bottom-right-radius: 12px;
+}
+
+.exec-clinic .exec-main .bp6-tag.bp6-minimal.bp6-intent-success {
+  color: #0b6e4f;
+  background: #d9f3e7;
+}
+
+.exec-clinic .exec-bottom-grid .exec-table th,
+#exec-capture-panel .exec-table th {
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.exec-clinic .exec-counseling > div {
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.75), transparent);
+}
+
+/* Sarah reference header: compact UHealth brand and date/user chips, with a greeting below. */
+.exec-topbar { min-height: 54px; padding: 6px 18px; }
+.exec-brand-icon { width: 42px; height: 42px; border-radius: 12px; }
+.exec-brand-copy { display: flex; flex-direction: column; line-height: 1.1; }
+.exec-brand-copy strong { font-size: 20px; }
+.exec-brand-copy small { color: rgba(255, 255, 255, 0.9); font-size: 12px; font-weight: 600; }
+.exec-tools { gap: 14px; }
+.exec-avatar { width: 28px; height: 28px; }
+.exec-today { padding: 5px 12px; }
+.exec-identity { padding: 3px 12px 3px 7px; }
+
+.exec-hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.exec-hero-copy { min-width: 0; }
+.exec-hero h1 { margin: 0 0 3px; color: #1c2b26; font-size: 24px; font-weight: 700; line-height: 1.2; }
+.exec-hero p { margin: 0; color: #5f7068; font-size: 13px; }
+.exec-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.exec-clinic .exec-hero-actions .bp6-button.bp6-outlined,
+.exec-clinic .exec-hero-actions .exec-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 6px 14px;
+  border: 1px solid #008765;
+  border-radius: 9px;
+  color: #00694f;
+  font-size: 13px;
+  font-weight: 600;
+  background: #ffffff;
+  box-shadow: none;
+}
+.exec-clinic .exec-hero-actions .bp6-button .bp6-icon,
+.exec-clinic .exec-hero-actions .exec-back .bp6-icon { color: inherit; }
+.exec-clinic .exec-hero-actions .bp6-button.bp6-outlined:hover:not(:disabled):not(.bp6-disabled),
+.exec-clinic .exec-hero-actions .exec-back:hover { color: #00694f; background: #e6f6ef; text-decoration: none; }
+.exec-clinic .exec-hero-actions .bp6-button.bp6-outlined:disabled,
+.exec-clinic .exec-hero-actions .bp6-button.bp6-disabled { border-color: #dcebe4; color: #5f7068; background: #f4fbf8; }
+.exec-clinic .exec-hero-actions a:focus-visible,
+.exec-clinic .exec-hero-actions .bp6-button:focus-visible { outline: 2px solid #0f7b5f; outline-offset: 3px; }
+.exec-clinic .exec-hero-actions .bp6-spinner-head { stroke: #0f7b5f; }
+
+/* Stretch only these two table bodies into their responsive panel height.
+   The header keeps its natural height; the browser distributes remaining height across rows. */
+.exec-clinic #exec-programs-panel .exec-table,
+.exec-clinic #exec-performance-panel .exec-table { height: 100%; }
+.exec-clinic #exec-programs-panel .exec-table thead,
+.exec-clinic #exec-performance-panel .exec-table thead { height: 1px; }
+.exec-clinic #exec-programs-panel .exec-table tbody tr,
+.exec-clinic #exec-performance-panel .exec-table tbody tr { height: auto; }
+
+.exec-counseling-empty {
+  margin: 0 12px 8px;
+  padding: 8px 10px;
+  color: #5f7068;
+  background: #f4fbf8;
+  border: 1px solid #dcebe4;
+  border-radius: 8px;
+  font-size: 12px;
+}

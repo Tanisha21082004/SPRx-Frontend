@@ -1,0 +1,112 @@
+/* Executive curves and colors for every Clinician popup state.
+ * Preserve box/textarea dimensions, margins, padding, typography, resizing and behavior.
+ * Scope to the existing portal dialog classes; no Executive/Validation/340B overrides.
+ */
+.cq-dialog.cd-light-dialog.bp6-dialog {
+  color: #1c2b26;
+  background-color: #f4fbf8;
+}
+.cq-dialog.cd-light-dialog .cq-content {
+  background: #f4fbf8;
+}
+/* Header, frosted backdrop, 24px dialog shell and close button already match the Executive audit drawer. */
+.cq-dialog.cd-light-dialog .cq-field {
+  border-color: #dcebe4;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 3px 10px rgba(15, 80, 60, 0.06);
+}
+.cq-dialog.cd-light-dialog .cq-field:first-child {
+  border-color: #d4ece0;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #ffffff 40%, #e4f6ec 100%);
+}
+.cq-dialog.cd-light-dialog .cq-field h2,
+.cq-dialog.cd-light-dialog .cq-response label {
+  color: #1c2b26;
+}
+/* Executive hero controls use 9px corners; keep the response area's current size. */
+.cq-dialog.cd-light-dialog .cq-response textarea {
+  border-color: #b9dccd;
+  border-radius: 9px;
+  color: #1c2b26;
+  background-color: #ffffff;
+}
+.cq-dialog.cd-light-dialog .cq-response textarea:disabled {
+  color: #5f7068;
+  background-color: #f3f8f6;
+}
+.cq-dialog.cd-light-dialog .cq-programs li {
+  border-color: #d4ece0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ffffff 40%, #e4f6ec 100%);
+}
+.cq-dialog.cd-light-dialog .cq-programs h3 {
+  color: #1c2b26;
+}
+.cq-dialog.cd-light-dialog .cq-footer {
+  border-top-color: #dcebe4;
+  background: #ffffff;
+}
+.cq-dialog.cd-light-dialog .cq-discard {
+  border-radius: 12px;
+}
+.cq-dialog.cd-light-dialog .bp6-callout {
+  border-radius: 14px;
+}
+.cq-dialog.cd-light-dialog .bp6-button {
+  border-radius: 9px;
+}
+.cq-dialog.cd-light-dialog
+  .bp6-button.bp6-outlined:not(.bp6-intent-danger):not(.bp6-intent-success),
+.cq-dialog.cd-light-dialog
+  .bp6-button:not(.bp6-outlined):not(.bp6-minimal):not([class*="bp6-intent-"]) {
+  border-color: #008765;
+  color: #00694f;
+  background: #ffffff;
+  box-shadow: none;
+}
+.cq-dialog.cd-light-dialog
+  .bp6-button.bp6-outlined:not(.bp6-intent-danger):not(.bp6-intent-success):hover:not(
+    :disabled
+  ):not(.bp6-disabled) {
+  background: #e6f6ef;
+}
+.cq-dialog.cd-light-dialog .bp6-button.bp6-intent-success,
+.cq-dialog.cd-light-dialog .bp6-button.bp6-outlined.bp6-intent-success {
+  border-color: #0f7b5f;
+  color: #ffffff;
+  background: #0f7b5f;
+  background-image: none;
+  box-shadow: none;
+}
+.cq-dialog.cd-light-dialog .bp6-button.bp6-intent-success:hover:not(:disabled):not(.bp6-disabled) {
+  background: #0b4d3b;
+  background-image: none;
+  box-shadow: none;
+}
+/* Preserve danger/warning meaning and all existing confirmation/error states. */
+.cq-dialog.cd-light-dialog .bp6-button.bp6-intent-danger:not(.bp6-outlined) {
+  background-image: none;
+}
+.cq-dialog.cd-light-dialog
+  .bp6-button.bp6-outlined:not(.bp6-intent-danger):not(.bp6-intent-success):disabled,
+.cq-dialog.cd-light-dialog
+  .bp6-button.bp6-outlined:not(.bp6-intent-danger):not(.bp6-intent-success).bp6-disabled,
+.cq-dialog.cd-light-dialog
+  .bp6-button:not(.bp6-outlined):not(.bp6-minimal):not([class*="bp6-intent-"]):disabled,
+.cq-dialog.cd-light-dialog
+  .bp6-button:not(.bp6-outlined):not(.bp6-minimal):not([class*="bp6-intent-"]).bp6-disabled,
+.cq-dialog.cd-light-dialog .bp6-button:disabled,
+.cq-dialog.cd-light-dialog .bp6-button.bp6-disabled,
+.cq-dialog.cd-light-dialog .bp6-button.bp6-outlined[class*="bp6-intent-"]:disabled,
+.cq-dialog.cd-light-dialog .bp6-button.bp6-outlined[class*="bp6-intent-"].bp6-disabled,
+.cq-dialog.cd-light-dialog .bp6-button[class*="bp6-intent-"]:not(.bp6-outlined):disabled,
+.cq-dialog.cd-light-dialog .bp6-button[class*="bp6-intent-"]:not(.bp6-outlined).bp6-disabled {
+  border-color: #dcebe4;
+  color: #5f7068;
+  background: #f4fbf8;
+  background-image: none;
+  box-shadow: none;
+  cursor: not-allowed;
+}
